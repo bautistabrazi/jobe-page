@@ -96,10 +96,11 @@ create policy "fotos: admin borra" on storage.objects
   for delete to authenticated using (bucket_id = 'productos' and public.is_admin());
 
 -- ---------- Administradores ----------
--- Reemplazá el email por el de la persona que va a usar el panel.
--- Para sumar más personas, repetí la línea con otro email.
-insert into public.admins (email) values ('email-del-admin@ejemplo.com')
-on conflict (email) do nothing;
+-- Los emails habilitados NO se guardan en este archivo (queda en GitHub).
+-- Después de correr este script, ejecutá aparte en el SQL Editor:
+--   insert into public.admins (email) values ('email@ejemplo.com');
+-- (una línea por cada persona). También se pueden agregar desde
+-- Table Editor → admins → Insert row.
 
 -- Datos de ejemplo (podés borrarlos desde el panel cuando cargues los reales)
 insert into public.categories (id, name, position) values

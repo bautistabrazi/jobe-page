@@ -14,9 +14,12 @@ Los datos se guardan en **Supabase** (gratis para este uso). Solo pueden entrar 
 3. Esperá un par de minutos a que termine de crearse.
 
 ### 2. Crear las tablas
-1. Abrí `supabase/setup.sql` y, casi al final, cambiá `email-del-admin@ejemplo.com` por el email de la persona que va a usar el panel. Si son varias, repetí esa línea con cada email.
-2. En Supabase andá a **SQL Editor → New query**, pegá **todo** el archivo y tocá **Run**.
+1. En Supabase andá a **SQL Editor → New query**, pegá **todo** `supabase/setup.sql` y tocá **Run**.
    Esto crea las tablas, la seguridad, el lugar para las fotos y carga los 16 productos de ejemplo (después se pueden borrar desde el panel).
+2. En otra consulta, habilitá a la persona que va a usar el panel (una línea por email):
+   ```sql
+   insert into public.admins (email) values ('email@ejemplo.com');
+   ```
 
 ### 3. Cerrar el registro público
 En **Authentication → Sign In / Providers**, desactivá **Allow new users to sign up**. Así nadie puede crearse una cuenta por su cuenta.

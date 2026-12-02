@@ -14,7 +14,8 @@
 
   if (!url || !key) { start(); return; }
 
-  var headers = { apikey: key, Authorization: 'Bearer ' + key };
+  // Las claves nuevas (sb_publishable_...) van solo en el header apikey.
+  var headers = { apikey: key };
   function get(path) {
     return fetch(url + '/rest/v1/' + path, { headers: headers, cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });

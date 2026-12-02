@@ -21,8 +21,8 @@ window.JOBE_CONFIG = {
   // Base de datos de productos (Supabase). Mientras estén vacíos, la página
   // muestra los productos de ejemplo de js/products.js.
   // Se sacan de Supabase → Project Settings → API (o "Connect").
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://ybrnwechxztqwhjnjrsc.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_Y0cn0lSToHuGF4ux1ZXBvA_G4-F3dna",
 
   // Moneda y formato de precios.
   LOCALE: "es-AR",
