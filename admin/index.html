@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · Jobe Mates</title>
+  <link rel="icon" type="image/png" href="../img/favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Falta configurar -->
+  <section class="view view--center" id="view-setup" hidden>
+    <div class="card-box">
+      <img class="brand" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <h1>Falta conectar la base de datos</h1>
+      <p>Completá <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code> en <code>js/config.js</code>. Los pasos están en <code>GUIA-PANEL.md</code>.</p>
+    </div>
+  </section>
+
+  <!-- Cargando -->
+  <section class="view view--center" id="view-loading">
+    <p class="muted">Cargando…</p>
+  </section>
+
+  <!-- Login -->
+  <section class="view view--center" id="view-login" hidden>
+    <form class="card-box" id="login-form" novalidate>
+      <img class="brand" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <h1>Panel de productos</h1>
+      <label class="field">
+        <span class="label">Email</span>
+        <input class="input" type="email" name="email" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span class="label">Contraseña</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      <button class="link-btn" type="button" id="forgot-btn">Me olvidé la contraseña</button>
+    </form>
+  </section>
+
+  <!-- Nueva contraseña -->
+  <section class="view view--center" id="view-reset" hidden>
+    <form class="card-box" id="reset-form" novalidate>
+      <img class="brand" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <h1>Elegí una contraseña nueva</h1>
+      <label class="field">
+        <span class="label">Contraseña nueva (mínimo 8 caracteres)</span>
+        <input class="input" type="password" name="password" autocomplete="new-password" minlength="8" required>
+      </label>
+      <p class="form-error" id="reset-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">Guardar contraseña</button>
+    </form>
+  </section>
+
+  <!-- Sin permiso -->
+  <section class="view view--center" id="view-denied" hidden>
+    <div class="card-box">
+      <img class="brand" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <h1>Esta cuenta no tiene permiso</h1>
+      <p>Entraste como <strong id="denied-email"></strong>, pero ese email no está habilitado para usar el panel. Pedile acceso a quien administra la página.</p>
+      <button class="btn btn-ghost btn-block" type="button" data-logout>Salir</button>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div class="view" id="view-app" hidden>
+    <header class="topbar">
+      <img class="topbar-logo" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <nav class="tabs" role="tablist" aria-label="Secciones">
+        <button class="tab is-active" role="tab" aria-selected="true" data-tab="productos">Productos</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="categorias">Categorías</button>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="../" target="_blank" rel="noopener">Ver tienda</a>
+        <button class="btn btn-ghost btn-sm" type="button" data-logout>Salir</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Productos -->
+      <section id="tab-productos" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <h1 class="title">Productos</h1>
+            <p class="muted" id="product-count"></p>
+          </div>
+          <button class="btn btn-primary" type="button" id="new-product-btn">+ Agregar producto</button>
+        </div>
+        <div class="filters">
+          <input class="input" type="search" id="product-search" placeholder="Buscar por nombre" aria-label="Buscar productos">
+          <select class="input" id="product-filter" aria-label="Filtrar por categoría"></select>
+        </div>
+        <ul class="plist" id="product-list"></ul>
+        <p class="empty" id="product-empty" hidden></p>
+      </section>
+
+      <!-- Categorías -->
+      <section id="tab-categorias" role="tabpanel" hidden>
+        <div class="section-head">
+          <div>
+            <h1 class="title">Categorías</h1>
+            <p class="muted">Son los filtros que aparecen arriba de los productos. Usá las flechas para cambiar el orden.</p>
+          </div>
+        </div>
+        <form class="cat-add" id="cat-add-form">
+          <input class="input" name="name" placeholder="Nueva categoría (ej.: Termos)" maxlength="40" required aria-label="Nombre de la nueva categoría">
+          <button class="btn btn-primary" type="submit">Agregar</button>
+        </form>
+        <ul class="clist" id="cat-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Editor de producto -->
+  <dialog class="editor" id="editor" aria-labelledby="editor-title">
+    <form id="product-form" novalidate>
+      <header class="editor-head">
+        <h2 id="editor-title">Nuevo producto</h2>
+        <button class="icon-btn" type="button" data-cancel aria-label="Cerrar sin guardar">✕</button>
+      </header>
+
+      <div class="editor-body">
+        <fieldset class="block">
+          <legend>Fotos</legend>
+          <p class="hint">La primera foto es la principal. Podés subir varias a la vez.</p>
+          <div class="photos" id="photos"></div>
+          <label class="btn btn-ghost upload-btn">
+            <input type="file" id="photo-input" accept="image/*" multiple hidden>
+            + Agregar fotos
+          </label>
+          <p class="hint" id="upload-status" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend>Datos</legend>
+          <label class="field">
+            <span class="label">Nombre *</span>
+            <input class="input" name="name" maxlength="120" required placeholder="Ej.: Mate imperial de calabaza">
+          </label>
+          <div class="row">
+            <label class="field">
+              <span class="label">Precio *</span>
+              <span class="price-input"><span aria-hidden="true">$</span><input class="input" name="price" inputmode="numeric" required placeholder="18500"></span>
+            </label>
+            <label class="field">
+              <span class="label">Categoría</span>
+              <select class="input" name="category"></select>
+            </label>
+          </div>
+          <label class="field">
+            <span class="label">Descripción</span>
+            <textarea class="input" name="description" rows="4" maxlength="1000" placeholder="Material, medidas, qué incluye…"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend>Estado</legend>
+          <label class="switch"><input type="checkbox" name="active"><span class="switch-ui"></span><span><strong>Visible en la tienda</strong><small>Si lo apagás, el producto queda guardado pero no se muestra.</small></span></label>
+          <label class="switch"><input type="checkbox" name="stock"><span class="switch-ui"></span><span><strong>Hay stock</strong><small>Si lo apagás, se ve como "Sin stock" y no se puede pedir.</small></span></label>
+          <label class="switch"><input type="checkbox" name="featured"><span class="switch-ui"></span><span><strong>Destacado</strong><small>Aparece primero en la tienda.</small></span></label>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend>Opciones (color, talle, tamaño…)</legend>
+          <p class="hint">Opcional. Si el producto viene en varias opciones, agregalas acá. Si una opción cuesta distinto, poné su precio; si no, dejalo vacío.</p>
+          <div id="variants"></div>
+          <button class="btn btn-ghost" type="button" id="add-group-btn">+ Agregar tipo de opción</button>
+        </fieldset>
+      </div>
+
+      <footer class="editor-foot">
+        <p class="form-error" id="editor-error" role="alert" hidden></p>
+        <button class="btn btn-ghost" type="button" data-cancel>Cancelar</button>
+        <button class="btn btn-primary" type="submit" id="save-btn">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Confirmación -->
+  <dialog class="confirm" id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" value="no">Cancelar</button>
+        <button class="btn btn-danger" value="yes" id="confirm-yes">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

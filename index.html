@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jobe · Catálogo y pedidos por WhatsApp</title>
+  <meta name="description" content="Cosas para la casa, el mate y el día a día. Elegí, armá tu pedido y mandalo por WhatsApp.">
+  <meta name="theme-color" content="#EEF1F4">
+  <link rel="icon" type="image/png" href="img/favicon-64.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta property="og:title" content="Jobe Mates · Catálogo">
+  <meta property="og:description" content="Elegí, armá tu pedido y mandalo por WhatsApp.">
+  <meta property="og:image" content="img/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://picsum.photos">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="top"></div>
+  <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+  <header class="site-header" id="site-header" data-shell>
+    <div class="header-inner container">
+      <a class="logo" href="#top"><img class="logo-img" src="img/logo-jobe.svg" alt="Jobe Mates" width="2938" height="1503"></a>
+
+      <form class="search" role="search" id="search-form">
+        <label for="search-input" class="visually-hidden">Buscar productos</label>
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Buscar productos" autocomplete="off" enterkeyhint="search" spellcheck="false">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Limpiar búsqueda" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+
+      <button type="button" class="cart-btn" id="cart-btn" aria-expanded="false" aria-controls="drawer-pedido" aria-label="Ver pedido, 0 productos">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="cart-btn-text">Pedido</span>
+        <span class="badge" id="cart-badge" aria-hidden="true" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" data-shell>
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow--cobalt">Catálogo · Pedidos por WhatsApp</p>
+        <h1 class="hero-title" id="hero-title">Cosas para la casa, el <span class="tag tag--hero">mate</span> y el día a día.</h1>
+      </div>
+      <div class="hero-aside">
+        <p class="hero-lede">Elegí lo que necesitás, armá tu pedido y mandalo por WhatsApp. Te respondemos para coordinar el pago y la entrega.</p>
+        <ol class="steps">
+          <li><span class="step-num">1</span> Elegí</li>
+          <li><span class="step-num">2</span> Armá tu pedido</li>
+          <li><span class="step-num">3</span> Enviá por WhatsApp</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="catalog container" id="catalogo" aria-labelledby="catalogo-title" tabindex="-1">
+      <h2 id="catalogo-title" class="visually-hidden">Productos</h2>
+      <div class="toolbar">
+        <div class="chips-wrap">
+          <div class="chips" id="chips" role="radiogroup" aria-label="Categorías"></div>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="sort">
+          <label for="sort-select" class="sort-label">Ordenar</label>
+          <div class="select-wrap">
+            <select id="sort-select" class="select">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="name">Nombre A–Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"><p class="grid-loading" id="grid-loading">Cargando productos…</p></div>
+      <div class="empty-results" id="empty-results" hidden></div>
+      <noscript><p class="empty-results">Para ver el catálogo y armar tu pedido necesitás tener JavaScript activado.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-shell>
+    <div class="container footer-inner">
+      <p class="footer-logo"><img src="img/logo-jobe-blanco.svg" alt="Jobe Mates" width="2938" height="1503"></p>
+      <p class="footer-line">Pedidos por WhatsApp · Envíos y retiros a coordinar</p>
+      <div class="footer-links">
+        <a class="footer-wa" id="footer-wa" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+        <a class="footer-ig" id="footer-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram de Jobe">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        </a>
+      </div>
+      <p class="footer-copy" id="footer-copy">© 2026 Jobe</p>
+    </div>
+  </footer>
+
+  <!-- Barra flotante del pedido (solo mobile) -->
+  <button type="button" class="floatbar" id="floatbar" aria-controls="drawer-pedido" aria-expanded="false" hidden data-shell>
+    <span class="floatbar-left">
+      <span class="floatbar-count" id="floatbar-count">0</span>
+      <span class="visually-hidden" id="floatbar-units-label">unidades,</span>
+      <span class="floatbar-total" id="floatbar-total">$ 0</span>
+    </span>
+    <span class="floatbar-cta">Ver pedido <span aria-hidden="true">→</span></span>
+  </button>
+
+  <!-- Botón flotante de consultas por WhatsApp -->
+  <a class="wa-fab" id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Consultanos por WhatsApp" data-shell>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+    <span class="wa-fab-text" aria-hidden="true">¿Consultas?</span>
+  </a>
+
+  <!-- Toast -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <!-- Detalle de producto -->
+  <div class="layer layer--modal" id="modal-layer" hidden>
+    <div class="backdrop" data-close></div>
+    <div class="modal" id="modal-producto" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="sheet-handle" data-drag-handle aria-hidden="true"><span></span></div>
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Cerrar">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-scroll" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Drawer del pedido -->
+  <div class="layer layer--drawer" id="drawer-layer" hidden>
+    <div class="backdrop" data-close></div>
+    <aside class="drawer" id="drawer-pedido" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+      <div class="sheet-handle" data-drag-handle aria-hidden="true"><span></span></div>
+      <div class="drawer-head">
+        <h2 class="drawer-title" id="drawer-title">Tu pedido</h2>
+        <span class="drawer-count" id="drawer-count"></span>
+        <button type="button" class="icon-btn drawer-close" data-close aria-label="Cerrar pedido">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-scroll" id="drawer-scroll">
+        <div class="sent-banner" id="sent-banner" hidden>
+          <p>¿Ya lo enviaste?</p>
+          <button type="button" class="link-btn" id="sent-clear">Vaciar pedido</button>
+        </div>
+
+        <p class="ticket-date" id="ticket-date">PEDIDO</p>
+        <div class="ticket-wrap">
+          <div class="ticket" id="ticket"></div>
+        </div>
+
+        <div class="order-fields" id="order-fields">
+          <p class="ticket-disclaimer">Precio de referencia. Confirmamos stock, envío y forma de pago por WhatsApp.</p>
+          <div class="field">
+            <label for="order-name" class="field-label">Tu nombre (opcional)</label>
+            <input id="order-name" class="input" type="text" autocomplete="name" maxlength="80">
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="order-notes" class="field-label">Notas para el pedido (opcional)</label>
+              <span class="field-counter" id="notes-counter" aria-hidden="true">0/300</span>
+            </div>
+            <textarea id="order-notes" class="input textarea" rows="3" maxlength="300" placeholder="Ej.: retiro el sábado, prefiero color negro si no hay blanco" aria-describedby="notes-counter-sr"></textarea>
+            <span class="visually-hidden" id="notes-counter-sr">Máximo 300 caracteres.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-foot" id="drawer-foot">
+        <a class="btn-whatsapp" id="send-btn" href="#" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+          Enviar pedido por WhatsApp
+        </a>
+        <div class="clear-row" id="clear-row"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/data.js"></script>
+</body>
+</html>
