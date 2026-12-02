@@ -82,11 +82,7 @@ Usá rutas relativas (`img/...`, sin `/` al principio) para que funcione tanto a
 
 ## Publicarlo
 
-Cualquier hosting estático gratis sirve:
-
-- **Netlify:** entrá a https://app.netlify.com/drop y arrastrá la carpeta del proyecto.
-- **Vercel:** `npx vercel` desde la carpeta, o importá el repositorio desde vercel.com.
-- **GitHub Pages:** subí los archivos a un repositorio, y en *Settings → Pages* elegí la rama `main` y la carpeta raíz.
+La página está en **Vercel**, conectada a este repositorio. Cada cambio que se sube a `main` se publica solo.
 
 Después de publicar, probá el botón "Enviar pedido por WhatsApp" desde el celular para confirmar que llega al número correcto.
 

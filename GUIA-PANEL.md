@@ -41,13 +41,12 @@ En **Authentication → Sign In / Providers**, desactivá **Allow new users to s
    ```
 
 ### 6. Publicar la página
-Con **GitHub Pages** (repositorio `jobe-page`):
-1. En GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**.
-2. En un minuto queda en `https://bautistabrazi.github.io/jobe-page/` y el panel en `https://bautistabrazi.github.io/jobe-page/admin/`.
+La página está en **Vercel**, conectada al repositorio `jobe-page` de GitHub: cada cambio que se sube a la rama `main` se publica solo en un minuto. El panel queda en `https://<tu-dominio>/admin/`.
 
 Después, en Supabase → **Authentication → URL Configuration**:
-- **Site URL**: la dirección de la página publicada.
-- **Redirect URLs**: agregá la dirección del panel (ej.: `https://bautistabrazi.github.io/jobe-page/admin/`). Esto hace falta para "Me olvidé la contraseña".
+- **Site URL**: la dirección de la página en Vercel (ej.: `https://jobe-page.vercel.app`).
+- **Redirect URLs**: agregá la dirección del panel (ej.: `https://jobe-page.vercel.app/admin/`). Hace falta para "Me olvidé la contraseña".
+- Si más adelante usás un dominio propio, agregalo también.
 
 > El panel no funciona abriendo el archivo con doble clic: tiene que estar publicado (o servido con un servidor local).
 
