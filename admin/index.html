@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Panel · Jobe Mates</title>
-  <link rel="icon" type="image/png" href="../img/favicon-64.png">
+  <link rel="icon" type="image/png" href="/img/favicon-64.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body>
 
   <!-- Falta configurar -->
   <section class="view view--center" id="view-setup" hidden>
     <div class="card-box">
-      <img class="brand" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <img class="brand" src="/img/logo-jobe.svg" alt="Jobe Mates">
       <h1>Falta conectar la base de datos</h1>
       <p>Completá <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code> en <code>js/config.js</code>. Los pasos están en <code>GUIA-PANEL.md</code>.</p>
     </div>
@@ -30,7 +30,7 @@
   <!-- Login -->
   <section class="view view--center" id="view-login" hidden>
     <form class="card-box" id="login-form" novalidate>
-      <img class="brand" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <img class="brand" src="/img/logo-jobe.svg" alt="Jobe Mates">
       <h1>Panel de productos</h1>
       <label class="field">
         <span class="label">Email</span>
@@ -49,7 +49,7 @@
   <!-- Nueva contraseña -->
   <section class="view view--center" id="view-reset" hidden>
     <form class="card-box" id="reset-form" novalidate>
-      <img class="brand" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <img class="brand" src="/img/logo-jobe.svg" alt="Jobe Mates">
       <h1>Elegí una contraseña nueva</h1>
       <label class="field">
         <span class="label">Contraseña nueva (mínimo 8 caracteres)</span>
@@ -63,7 +63,7 @@
   <!-- Sin permiso -->
   <section class="view view--center" id="view-denied" hidden>
     <div class="card-box">
-      <img class="brand" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <img class="brand" src="/img/logo-jobe.svg" alt="Jobe Mates">
       <h1>Esta cuenta no tiene permiso</h1>
       <p>Entraste como <strong id="denied-email"></strong>, pero ese email no está habilitado para usar el panel. Pedile acceso a quien administra la página.</p>
       <button class="btn btn-ghost btn-block" type="button" data-logout>Salir</button>
@@ -73,13 +73,13 @@
   <!-- App -->
   <div class="view" id="view-app" hidden>
     <header class="topbar">
-      <img class="topbar-logo" src="../img/logo-jobe.svg" alt="Jobe Mates">
+      <img class="topbar-logo" src="/img/logo-jobe.svg" alt="Jobe Mates">
       <nav class="tabs" role="tablist" aria-label="Secciones">
         <button class="tab is-active" role="tab" aria-selected="true" data-tab="productos">Productos</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="categorias">Categorías</button>
       </nav>
       <div class="topbar-actions">
-        <a class="btn btn-ghost btn-sm" href="../" target="_blank" rel="noopener">Ver tienda</a>
+        <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">Ver tienda</a>
         <button class="btn btn-ghost btn-sm" type="button" data-logout>Salir</button>
       </div>
     </header>
@@ -194,7 +194,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="../js/config.js"></script>
-  <script type="module" src="admin.js"></script>
+  <script src="/js/config.js"></script>
+  <script type="module" src="/admin/admin.js"></script>
 </body>
 </html>
