@@ -481,7 +481,7 @@ a { color: var(--cobalt); }
 
 .toolbar {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     "chips chips"
     "count sort";
@@ -598,6 +598,13 @@ a { color: var(--cobalt); }
   .chips-wrap::after { display: none; }
   .chips { flex-wrap: wrap; overflow: visible; padding: 4px 0; }
 }
+
+/* Celulares muy angostos: "Ordenar" queda solo para lectores de pantalla */
+@media (max-width: 359px) {
+  .sort-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Nombres largos sin espacios (cargados desde el panel) no rompen el diseño */
+.card-name, .tline-name, #modal-title { overflow-wrap: anywhere; }
 
 /* ---------- 6. Grilla y cards ---------- */
 .grid {
@@ -821,22 +828,36 @@ a { color: var(--cobalt); }
   gap: var(--s-4);
   margin-top: var(--s-2);
 }
-.footer-wa {
-  color: #fff;
-  font-weight: 600;
-  text-underline-offset: 3px;
-  min-height: 44px;
+.footer-ig {
   display: inline-flex;
   align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--r-pill);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color var(--d-fast) ease, border-color var(--d-fast) ease;
 }
-.footer-ig {
+.footer-ig:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.35); }
+.footer-ig:hover .footer-ig-text { text-decoration: underline; text-underline-offset: 3px; }
+.footer-ig-icon {
+  flex: 0 0 38px;
+  width: 38px; height: 38px;
   display: grid;
   place-items: center;
-  width: 44px; height: 44px;
+  border-radius: 50%;
   color: #fff;
-  border-radius: var(--r-md);
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
 }
-.footer-ig:hover { background: rgba(255,255,255,.08); }
+/* En mobile dejamos lugar para el botón flotante de WhatsApp */
+@media (max-width: 899px) {
+  .site-footer { padding-bottom: calc(var(--s-8) + 80px + env(safe-area-inset-bottom)); }
+}
 .site-footer :focus-visible { outline-color: var(--tag); }
 .footer-copy {
   font-family: var(--font-mono);

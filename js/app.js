@@ -1181,11 +1181,9 @@ window.JOBE_START = function () {
   function init() {
     // Nombre de la tienda y links
     $$('[data-store-name]').forEach(function (n) { n.textContent = CFG.STORE_NAME.toUpperCase(); });
-    $('#footer-wa').href = waLink();
     $('#wa-fab').href = waLink(CFG.CONSULTA_MESSAGE || '');
     var ig = $('#footer-ig');
     ig.href = CFG.INSTAGRAM_URL || '#';
-    ig.setAttribute('aria-label', 'Instagram de ' + CFG.STORE_NAME);
     $('#footer-copy').textContent = '© ' + new Date().getFullYear() + ' ' + CFG.STORE_NAME;
     $('.logo').setAttribute('aria-label', CFG.STORE_NAME + ', ir al inicio');
 
