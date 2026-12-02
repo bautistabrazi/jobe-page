@@ -234,8 +234,6 @@ window.JOBE_START = function () {
   function buildMessage() {
     var t = totals();
     var lines = [];
-    lines.push('🛒 *Nuevo pedido – ' + CFG.STORE_NAME + '*');
-    lines.push('');
     lines.push('Hola! Quiero hacer este pedido:');
     lines.push('');
     state.items.forEach(function (it) {
