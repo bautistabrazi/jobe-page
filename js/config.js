@@ -6,7 +6,7 @@ window.JOBE_CONFIG = {
   // Número de WhatsApp en formato internacional, sin "+", espacios ni guiones.
   // Celulares de Argentina: 54 9 + código de área (sin 0) + número (sin 15).
   // Ejemplo para un celular de CABA: "5491123456789"
-  WHATSAPP_NUMBER: "5491100000000",
+  WHATSAPP_NUMBER: "5491150534440",
 
   // Mensaje inicial del botón flotante de consultas (abajo a la derecha).
   // Dejalo vacío ("") para que el chat se abra sin texto.
