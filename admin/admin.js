@@ -172,25 +172,18 @@ function renderProducts() {
     (!q || norm(p.name).includes(q)) &&
     (!cat || (cat === '__none' ? !categories.some((c) => c.id === p.category) : p.category === cat)));
 
-  const visible = products.filter((p) => p.active).length;
-  $('#product-count').textContent = `${products.length} productos · ${visible} visibles en la tienda`;
+  $('#product-count').textContent = products.length === 1 ? '1 producto' : `${products.length} productos`;
 
   $('#product-list').innerHTML = list.map((p) => {
     const img = p.images && p.images[0];
-    const pills = [
-      !p.active ? '<span class="pill pill--warn">Oculto</span>' : '',
-      !p.stock ? '<span class="pill pill--warn">Sin stock</span>' : '',
-      p.featured ? '<span class="pill pill--star">Destacado</span>' : ''
-    ].join('');
-    return `<li class="pitem${p.active ? '' : ' is-hidden'}" data-id="${esc(p.id)}">
+    return `<li class="pitem" data-id="${esc(p.id)}">
       ${img ? `<img class="pthumb" src="${esc(img)}" alt="" loading="lazy">` : '<span class="pthumb" aria-hidden="true"></span>'}
       <div class="pinfo">
         <p class="pname">${esc(p.name)}</p>
-        <p class="pmeta"><span class="pprice">${fmt.format(p.price)}</span><span>${esc(catName(p.category))}</span>${pills}</p>
+        <p class="pmeta"><span class="pprice">${fmt.format(p.price)}</span><span>${esc(catName(p.category))}</span></p>
       </div>
       <div class="pactions">
         <button class="btn btn-ghost btn-sm" data-act="edit">Editar</button>
-        <button class="btn btn-ghost btn-sm" data-act="toggle">${p.active ? 'Ocultar' : 'Mostrar'}</button>
         <button class="btn btn-ghost btn-sm" data-act="delete" style="color:var(--danger)">Eliminar</button>
       </div>
     </li>`;
@@ -212,17 +205,8 @@ $('#product-list').addEventListener('click', async (e) => {
   const p = products.find((x) => x.id === id);
   if (!p) return;
   if (btn.dataset.act === 'edit') openEditor(p);
-  if (btn.dataset.act === 'toggle') {
-    btn.disabled = true;
-    const { error } = await sb.from('products').update({ active: !p.active }).eq('id', id);
-    btn.disabled = false;
-    if (error) return toast(friendlyError(error), true);
-    p.active = !p.active;
-    renderProducts();
-    toast(p.active ? 'Ahora se ve en la tienda.' : 'Producto oculto de la tienda.');
-  }
   if (btn.dataset.act === 'delete') {
-    const ok = await confirmDialog('¿Eliminar este producto?', `"${p.name}" se borra para siempre, junto con sus fotos. Si solo querés que no se vea por un tiempo, usá "Ocultar".`);
+    const ok = await confirmDialog('¿Eliminar este producto?', `"${p.name}" se borra de la tienda para siempre, junto con sus fotos.`);
     if (!ok) return;
     const { error } = await sb.from('products').delete().eq('id', id);
     if (error) return toast(friendlyError(error), true);
@@ -280,11 +264,48 @@ let removedNow = [];    // quitadas en esta edición (se borran al guardar)
 let uploading = 0;
 let dirty = false;
 
+const NEW_CAT = '__new';
+let lastCategory = '';
 function fillCategorySelect(selected) {
   form.category.innerHTML = '<option value="">Sin categoría</option>' +
-    categories.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    categories.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('') +
+    `<option value="${NEW_CAT}">+ Crear categoría nueva…</option>`;
   form.category.value = selected || '';
+  lastCategory = form.category.value;
+  $('#newcat-row').hidden = true;
 }
+
+// Crear categoría desde el formulario del producto
+form.category.addEventListener('change', () => {
+  if (form.category.value === NEW_CAT) {
+    $('#newcat-row').hidden = false;
+    $('#newcat-input').value = '';
+    $('#newcat-input').focus();
+  } else {
+    lastCategory = form.category.value;
+    $('#newcat-row').hidden = true;
+  }
+});
+async function createFromEditor() {
+  const input = $('#newcat-input');
+  const btn = $('#newcat-save');
+  btn.disabled = true;
+  const c = await createCategory(input.value);
+  btn.disabled = false;
+  if (!c) return;
+  fillCategorySelect(c.id);
+  toast(`Categoría "${c.name}" creada.`);
+}
+$('#newcat-save').addEventListener('click', createFromEditor);
+$('#newcat-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); createFromEditor(); }
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); $('#newcat-cancel').click(); }
+});
+$('#newcat-cancel').addEventListener('click', () => {
+  form.category.value = lastCategory;
+  $('#newcat-row').hidden = true;
+  form.category.focus();
+});
 
 function openEditor(p) {
   editing = p;
@@ -297,12 +318,8 @@ function openEditor(p) {
   form.price.value = p ? String(p.price) : '';
   form.description.value = p ? p.description : '';
   fillCategorySelect(p ? p.category : ($('#product-filter').value && $('#product-filter').value !== '__none' ? $('#product-filter').value : ''));
-  form.active.checked = p ? p.active : true;
-  form.stock.checked = p ? p.stock : true;
-  form.featured.checked = p ? p.featured : false;
   photos = p ? (p.images || []).slice() : [];
   renderPhotos();
-  renderVariants(p ? JSON.parse(JSON.stringify(p.variants || [])) : []);
   editor.showModal();
   editor.querySelector('.editor-body').scrollTop = 0;
   if (!p) setTimeout(() => form.elements.name.focus(), 50);
@@ -382,99 +399,9 @@ $('#photo-input').addEventListener('change', async (e) => {
   $('#upload-status').textContent = failed ? `No se pudieron subir ${failed} foto(s). Probá de nuevo.` : '';
 });
 
-/* ----- Opciones (variantes) ----- */
-function renderVariants(groups) {
-  const box = $('#variants');
-  box.innerHTML = '';
-  groups.forEach((g) => box.appendChild(groupEl(g)));
-}
-function groupEl(g = { name: '', options: [] }) {
-  const el = document.createElement('div');
-  el.className = 'vgroup';
-  el.innerHTML = `
-    <div class="vgroup-head">
-      <label class="field"><span class="label">Tipo de opción</span>
-        <input class="input" data-v="gname" maxlength="30" placeholder="Ej.: Color, Talle, Tamaño" value="${esc(g.name)}"></label>
-      <button type="button" class="icon-btn danger" data-v="delgroup" aria-label="Quitar este tipo de opción">🗑</button>
-    </div>
-    <div class="vopt-head"><span>Opción</span><span>Precio distinto</span><span>Color</span><span></span></div>
-    <div class="vopts"></div>
-    <button type="button" class="btn btn-ghost btn-sm" data-v="addopt" style="justify-self:start">+ Agregar opción</button>`;
-  const opts = el.querySelector('.vopts');
-  (g.options.length ? g.options : [{ label: '' }]).forEach((o) => opts.appendChild(optEl(o)));
-  return el;
-}
-function optEl(o = { label: '' }) {
-  const el = document.createElement('div');
-  el.className = 'vopt';
-  const hasColor = typeof o.swatch === 'string' && /^#[0-9a-f]{6}$/i.test(o.swatch);
-  el.innerHTML = `
-    <input class="input" data-v="label" maxlength="40" placeholder="Ej.: Negro" value="${esc(o.label)}" aria-label="Nombre de la opción">
-    <input class="input" data-v="price" inputmode="numeric" placeholder="—" value="${typeof o.price === 'number' ? o.price : ''}" aria-label="Precio de esta opción (opcional)">
-    <span class="vopt-color${hasColor ? '' : ' is-off'}" title="Color de muestra (opcional)">
-      <input type="color" data-v="swatch" value="${hasColor ? o.swatch : '#1e1e1e'}" aria-label="Color de muestra (opcional)">
-    </span>
-    <button type="button" class="icon-btn danger" data-v="delopt" aria-label="Quitar opción">✕</button>`;
-  el.dataset.color = hasColor ? '1' : '';
-  return el;
-}
-
-$('#add-group-btn').addEventListener('click', () => {
-  const g = groupEl();
-  $('#variants').appendChild(g);
-  g.querySelector('[data-v=gname]').focus();
-  dirty = true;
-});
-$('#variants').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-v]');
-  if (!b) return;
-  if (b.dataset.v === 'delgroup') { b.closest('.vgroup').remove(); dirty = true; }
-  if (b.dataset.v === 'addopt') {
-    const o = optEl();
-    b.closest('.vgroup').querySelector('.vopts').appendChild(o);
-    o.querySelector('[data-v=label]').focus();
-    dirty = true;
-  }
-  if (b.dataset.v === 'delopt') { b.closest('.vopt').remove(); dirty = true; }
-});
-$('#variants').addEventListener('input', (e) => {
-  if (e.target.dataset.v === 'swatch') {
-    const row = e.target.closest('.vopt');
-    row.dataset.color = '1';
-    e.target.parentElement.classList.remove('is-off');
-  }
-});
-
 function parsePrice(v) {
   const digits = String(v || '').replace(/[^\d]/g, '');
   return digits ? parseInt(digits, 10) : NaN;
-}
-
-function readVariants() {
-  const groups = [];
-  for (const g of $$('.vgroup', $('#variants'))) {
-    const name = g.querySelector('[data-v=gname]').value.trim();
-    const options = [];
-    for (const row of $$('.vopt', g)) {
-      const label = row.querySelector('[data-v=label]').value.trim();
-      const priceRaw = row.querySelector('[data-v=price]').value.trim();
-      if (!label) { if (priceRaw) throw new Error(`Hay una opción con precio pero sin nombre${name ? ` en "${name}"` : ''}.`); continue; }
-      const o = { label };
-      if (priceRaw) {
-        const pr = parsePrice(priceRaw);
-        if (isNaN(pr)) throw new Error(`El precio de "${label}" no es válido.`);
-        o.price = pr;
-      }
-      if (row.dataset.color) o.swatch = row.querySelector('[data-v=swatch]').value;
-      if (options.some((x) => x.label.toLowerCase() === label.toLowerCase())) throw new Error(`La opción "${label}" está repetida.`);
-      options.push(o);
-    }
-    if (!name && !options.length) continue; // grupo vacío: se ignora
-    if (!name) throw new Error('Poné el nombre del tipo de opción (ej.: Color).');
-    if (!options.length) throw new Error(`Agregá al menos una opción en "${name}".`);
-    groups.push({ name, options });
-  }
-  return groups;
 }
 
 form.addEventListener('submit', async (e) => {
@@ -485,20 +412,16 @@ form.addEventListener('submit', async (e) => {
 
   if (uploading) return fail('Esperá a que terminen de subir las fotos.');
   const name = form.elements.name.value.trim();
-  if (!name) return fail('Falta el nombre del producto.', form.elements.name);
+  if (!name) return fail('Falta el título del producto.', form.elements.name);
   const price = parsePrice(form.price.value);
   if (isNaN(price)) return fail('Poné el precio en números (ej.: 18500).', form.price);
-  let variants;
-  try { variants = readVariants(); } catch (ex) { return fail(ex.message); }
+  if (form.category.value === NEW_CAT) return fail('Terminá de crear la categoría nueva (tocá "Crear") o elegí otra.', $('#newcat-input'));
 
   const row = {
-    name, price, variants,
+    name, price,
     category: form.category.value || null,
     description: form.description.value.trim(),
-    images: photos,
-    active: form.active.checked,
-    stock: form.stock.checked,
-    featured: form.featured.checked
+    images: photos
   };
 
   const btn = $('#save-btn');
@@ -537,20 +460,27 @@ function renderCategories() {
   }).join('') || '<li class="empty">No hay categorías todavía.</li>';
 }
 
-$('#cat-add-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const input = e.currentTarget.elements.name;
-  const name = input.value.trim();
-  if (!name) return;
-  if (categories.some((c) => norm(c.name) === norm(name))) return toast('Ya existe una categoría con ese nombre.', true);
+// Crea una categoría y devuelve el registro (o null si no se pudo).
+async function createCategory(rawName) {
+  const name = String(rawName || '').trim();
+  if (!name) { toast('Escribí el nombre de la categoría.', true); return null; }
+  if (categories.some((c) => norm(c.name) === norm(name))) { toast('Ya existe una categoría con ese nombre.', true); return null; }
   let id = slugify(name), n = 2;
   while (categories.some((c) => c.id === id)) id = slugify(name) + '-' + n++;
   const position = categories.length ? Math.max(...categories.map((c) => c.position)) + 1 : 0;
   const { data, error } = await sb.from('categories').insert({ id, name, position }).select().single();
-  if (error) return toast(friendlyError(error), true);
+  if (error) { toast(friendlyError(error), true); return null; }
   categories.push(data);
-  input.value = '';
   renderCategories(); renderFilter();
+  return data;
+}
+
+$('#cat-add-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const input = e.currentTarget.elements.name;
+  const c = await createCategory(input.value);
+  if (!c) return;
+  input.value = '';
   toast('Categoría agregada.');
 });
 

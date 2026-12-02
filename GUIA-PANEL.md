@@ -60,15 +60,16 @@ Después, en Supabase → **Authentication → URL Configuration**:
 ## Parte 2 · Cómo usar el panel (para quien carga los productos)
 
 1. Entrá al link del panel con tu email y contraseña.
-2. **Agregar un producto**: tocá **+ Agregar producto**, subí las fotos (podés sacarlas con el celular), completá nombre, precio y categoría, y tocá **Guardar**.
-   - La **primera foto** es la que se ve en el catálogo. Con las flechas ← → cambiás el orden.
-   - Las fotos se achican solas para que la página cargue rápido.
+2. **Agregar un producto**: tocá **+ Agregar producto** y completá:
+   - **Fotos**: podés subir varias (o sacarlas con el celular). La **primera** es la que se ve en el catálogo; con las flechas ← → cambiás el orden. Se achican solas para que la página cargue rápido.
+   - **Título**.
+   - **Breve descripción** (opcional).
    - **Precio**: solo números, sin puntos (ej.: `18500`).
-3. **Opciones** (color, talle, tamaño…): en "Opciones", tocá **+ Agregar tipo de opción**, poné el nombre (ej.: *Color*) y cada opción (*Negro*, *Suela*…). Si una opción cuesta distinto, completá su precio; si no, dejalo vacío. El color de muestra es opcional.
-4. **Editar**: tocá **Editar** en el producto, cambiá lo que necesites y **Guardar**.
-5. **Ocultar / Mostrar**: saca el producto de la tienda sin borrarlo (ideal si es de temporada).
-6. **Sin stock**: dentro del producto, apagá **Hay stock**. Se sigue viendo, pero no se puede pedir.
-7. **Eliminar**: lo borra para siempre, con sus fotos.
-8. **Categorías**: en la pestaña **Categorías** podés agregar, renombrar (escribís y listo), ordenar con las flechas o eliminar. En la tienda solo aparecen las categorías que tienen productos visibles.
+   - **Categoría**: elegí una de la lista, o tocá **+ Crear categoría nueva…** para crearla ahí mismo.
+   
+   Tocá **Guardar** y ya aparece en la tienda.
+3. **Editar**: tocá **Editar** en el producto, cambiá lo que necesites y **Guardar**.
+4. **Eliminar**: lo borra de la tienda para siempre, con sus fotos.
+5. **Categorías**: también podés manejarlas en la pestaña **Categorías**: agregar, renombrar (escribís y listo), ordenar con las flechas o eliminar. En la tienda solo aparecen las categorías que tienen productos.
 
 Para ver cómo queda, tocá **Ver tienda** arriba a la derecha.

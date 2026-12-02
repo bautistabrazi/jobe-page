@@ -140,10 +140,14 @@
         </fieldset>
 
         <fieldset class="block">
-          <legend>Datos</legend>
+          <legend>Producto</legend>
           <label class="field">
-            <span class="label">Nombre *</span>
+            <span class="label">Título *</span>
             <input class="input" name="name" maxlength="120" required placeholder="Ej.: Mate imperial de calabaza">
+          </label>
+          <label class="field">
+            <span class="label">Breve descripción</span>
+            <textarea class="input" name="description" rows="3" maxlength="300" placeholder="Material, medidas, qué incluye…"></textarea>
           </label>
           <div class="row">
             <label class="field">
@@ -155,24 +159,16 @@
               <select class="input" name="category"></select>
             </label>
           </div>
-          <label class="field">
-            <span class="label">Descripción</span>
-            <textarea class="input" name="description" rows="4" maxlength="1000" placeholder="Material, medidas, qué incluye…"></textarea>
-          </label>
-        </fieldset>
-
-        <fieldset class="block">
-          <legend>Estado</legend>
-          <label class="switch"><input type="checkbox" name="active"><span class="switch-ui"></span><span><strong>Visible en la tienda</strong><small>Si lo apagás, el producto queda guardado pero no se muestra.</small></span></label>
-          <label class="switch"><input type="checkbox" name="stock"><span class="switch-ui"></span><span><strong>Hay stock</strong><small>Si lo apagás, se ve como "Sin stock" y no se puede pedir.</small></span></label>
-          <label class="switch"><input type="checkbox" name="featured"><span class="switch-ui"></span><span><strong>Destacado</strong><small>Aparece primero en la tienda.</small></span></label>
-        </fieldset>
-
-        <fieldset class="block">
-          <legend>Opciones (color, talle, tamaño…)</legend>
-          <p class="hint">Opcional. Si el producto viene en varias opciones, agregalas acá. Si una opción cuesta distinto, poné su precio; si no, dejalo vacío.</p>
-          <div id="variants"></div>
-          <button class="btn btn-ghost" type="button" id="add-group-btn">+ Agregar tipo de opción</button>
+          <div class="newcat" id="newcat-row" hidden>
+            <label class="field">
+              <span class="label">Nombre de la categoría nueva</span>
+              <input class="input" id="newcat-input" maxlength="40" placeholder="Ej.: Termos">
+            </label>
+            <div class="newcat-actions">
+              <button class="btn btn-ghost btn-sm" type="button" id="newcat-cancel">Cancelar</button>
+              <button class="btn btn-primary btn-sm" type="button" id="newcat-save">Crear</button>
+            </div>
+          </div>
         </fieldset>
       </div>
 

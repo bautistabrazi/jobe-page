@@ -34,7 +34,7 @@
       products: prods.map(function (p) {
         return {
           id: p.id, name: p.name, category: p.category, price: p.price,
-          description: p.description || '', variants: p.variants || [],
+          description: p.description || '', variants: [], // el panel no maneja opciones
           images: p.images || [], featured: !!p.featured, stock: p.stock !== false
         };
       })
