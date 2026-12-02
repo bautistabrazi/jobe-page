@@ -416,6 +416,18 @@ a { color: var(--cobalt); }
   font-family: var(--font-mono);
 }
 
+.grid-retry {
+  margin-top: var(--s-4);
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--cobalt);
+  color: #fff;
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+
 /* ---------- 4. Hero ---------- */
 .hero {
   padding-top: var(--s-8);

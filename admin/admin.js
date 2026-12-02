@@ -3,7 +3,8 @@
  * Productos, categorías y fotos se guardan en Supabase.
  * Solo pueden modificar los emails cargados en la tabla "admins" (ver supabase/setup.sql).
  */
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+// Versión fija: evita que un cambio en la librería rompa el panel sin aviso.
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 
 const CFG = window.JOBE_CONFIG || {};
 const BUCKET = 'productos';
@@ -399,9 +400,16 @@ $('#photo-input').addEventListener('change', async (e) => {
   $('#upload-status').textContent = failed ? `No se pudieron subir ${failed} foto(s). Probá de nuevo.` : '';
 });
 
+// Acepta "18500", "18.500", "$ 18.500" o "18.500,50" (los centavos se redondean).
 function parsePrice(v) {
-  const digits = String(v || '').replace(/[^\d]/g, '');
-  return digits ? parseInt(digits, 10) : NaN;
+  let s = String(v || '').trim().replace(/[$\s]/g, '');
+  if (!/^[\d.,]+$/.test(s)) return NaN;
+  let cents = 0;
+  const dec = s.match(/[.,](\d{1,2})$/);
+  if (dec) { cents = parseInt(dec[1].padEnd(2, '0'), 10); s = s.slice(0, -dec[0].length); }
+  const digits = s.replace(/[.,]/g, '');
+  if (!digits) return NaN;
+  return parseInt(digits, 10) + (cents >= 50 ? 1 : 0);
 }
 
 form.addEventListener('submit', async (e) => {
@@ -414,7 +422,8 @@ form.addEventListener('submit', async (e) => {
   const name = form.elements.name.value.trim();
   if (!name) return fail('Falta el título del producto.', form.elements.name);
   const price = parsePrice(form.price.value);
-  if (isNaN(price)) return fail('Poné el precio en números (ej.: 18500).', form.price);
+  if (isNaN(price) || price <= 0) return fail('Poné el precio en números (ej.: 18500).', form.price);
+  if (price > 99999999) return fail('El precio es demasiado alto. Revisalo.', form.price);
   if (form.category.value === NEW_CAT) return fail('Terminá de crear la categoría nueva (tocá "Crear") o elegí otra.', $('#newcat-input'));
 
   const row = {
@@ -491,6 +500,7 @@ $('#cat-list').addEventListener('change', async (e) => {
   const name = e.target.value.trim();
   if (!name) { e.target.value = c.name; return; }
   if (name === c.name) return;
+  if (categories.some((x) => x.id !== id && norm(x.name) === norm(name))) { e.target.value = c.name; return toast('Ya existe una categoría con ese nombre.', true); }
   const { error } = await sb.from('categories').update({ name }).eq('id', id);
   if (error) { e.target.value = c.name; return toast(friendlyError(error), true); }
   c.name = name;

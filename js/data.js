@@ -43,6 +43,9 @@
   }).catch(function (err) {
     console.error('No se pudieron cargar los productos:', err);
     var grid = document.getElementById('grid');
-    if (grid) grid.innerHTML = '<p class="grid-error">No pudimos cargar los productos. Probá recargar la página en un ratito.</p>';
+    if (grid) grid.innerHTML = '<p class="grid-error">No pudimos cargar los productos. Revisá tu conexión.<br>' +
+      '<button type="button" class="grid-retry">Reintentar</button></p>';
+    var retry = grid && grid.querySelector('.grid-retry');
+    if (retry) retry.addEventListener('click', function () { location.reload(); });
   });
 })();
